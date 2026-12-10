@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeteoJournal — Погода и сравнение городов</title>
+  <link rel="icon" type="image/png" href="images.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>MeteoJournal</span>
+      </div>
+      <div class="search-wrap">
+        <input id="cityInput" placeholder="Введите город (Бишкек, Tokyo, London)..." autocomplete="off" />
+        <button id="searchBtn" type="button">Найти</button>
+      </div>
+      <div class="top-meta">Open-Meteo · Wikipedia</div>
+    </header>
+    <div id="loader" class="banner hidden">Обновляем сводку погоды…</div>
+    <div id="error" class="banner err hidden"></div>
+    <main id="dashboard" class="bento hidden">
+      <section class="tile main-tile">
+        <div class="photo-box hidden" id="photoBox">
+          <img id="cityImage" alt="Фото города" />
+          <span class="photo-tag" id="photoLabel"></span>
+        </div>
+        <div class="main-head">
+          <div>
+            <p class="kicker">СЕЙЧАС В ГОРОДЕ</p>
+            <h1 id="cityName"></h1>
+            <p id="weatherBadge" class="condition"></p>
+          </div>
+          <div id="temperature" class="temp-num"></div>
+        </div>
+        <div class="stats-row">
+          <div class="stat">
+            <span>Ветер</span>
+            <strong id="wind"></strong>
+          </div>
+          <div class="stat">
+            <span>Влажность</span>
+            <strong id="humidity"></strong>
+          </div>
+          <div class="stat">
+            <span>Часовой пояс</span>
+            <strong id="timezone"></strong>
+          </div>
+        </div>
+        <div class="wardrobe">
+          <p class="kicker">ЧТО НАДЕТЬ И БРАТЬ ЛИ ЗОНТ</p>
+          <p id="advice"></p>
+        </div>
+      </section>
+      <div class="right-col">
+        <section class="tile">
+          <div class="tile-head">
+            <p class="kicker">ПРОГНОЗ НА 5 ДНЕЙ</p>
+          </div>
+          <div id="forecast" class="forecast-list"></div>
+        </section>
+        <section class="tile compare-tile">
+          <div class="tile-head">
+            <p class="kicker">СРАВНЕНИЕ ГОРОДОВ</p>
+          </div>
+          <div class="cmp-inputs">
+            <input id="cmpCity1" placeholder="Город 1" autocomplete="off" />
+            <button id="swapBtn" type="button" class="swap" title="Поменять местами">⇄</button>
+            <input id="cmpCity2" placeholder="Город 2" autocomplete="off" />
+            <button id="compareBtn" type="button" class="accent-btn">Сравнить</button>
+          </div>
+          <div id="cmpError" class="banner err hidden"></div>
+          <div id="cmpResult" class="hidden"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
